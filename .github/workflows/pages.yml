@@ -18,11 +18,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       # v6.0.3 and later detect SHA-256 repositories like this one.
       - uses: actions/checkout@v6
@@ -30,5 +27,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
+
+  # Deploying from its own job, as deploy-pages recommends, gives the
+  # uploaded site time to become visible to the deployment.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
