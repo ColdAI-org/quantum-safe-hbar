@@ -1,0 +1,18 @@
+{
+  "chainId": 296,
+  "deployer": "0x8C12f604FA1F5E3d5f9498DF1ae77fC51A900626",
+  "deployer_factory": "0xEb1bFE4455a60869B16cC7a95Aa73bE56d3f48D0",
+  "f1600_helper": "0x398535c82EEbBaDE1539D30EC1Cd793EeA884EF6",
+  "mldsa87_verifier": "0x039508AC8A714fc95833606ddFc38ACB5b9b9e3F",
+  "network": "testnet",
+  "rpc": "https://testnet.hashio.io/api",
+  "transactions": {
+    "deployer_factory": "https://hashscan.io/testnet/transaction/0x74a101480967d8b89e681fc93618c5e2801413eff7afff936ada2836a3a2fa5f",
+    "f1600_helper": "https://hashscan.io/testnet/transaction/0xbd262f972c0ed5915d057ccff41c01220b0f043567a1d1a5e8ee0c44d7712cda",
+    "mldsa87_verifier": "https://hashscan.io/testnet/transaction/0x647821da38f966f5db376d6fcfd9b312d66e9eff9a95e1c25fdb67ad0473d64b",
+    "vault": "https://hashscan.io/testnet/transaction/0x95b8f50e0c0d653a06113b77de07101113959ac82a6154fb710b889d66e43cc7"
+  },
+  "treasury_wallet": "0x778f2c571095bad66f5764b93e4b159f3446a26e92c5094a737a1638cd18801b",
+  "vault": "0x9e79f0D6EFd0191572e90e385eE37F96CFCBaF59",
+  "version": 2
+}

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantum‑safe HBAR · the most secure post‑quantum wallet, built on Hedera</title>
+  <meta name="claude:search" content="Landing page for Quantum-safe HBAR, an open-source post-quantum wallet whose HBAR sits in a Hedera smart contract that needs ML-DSA-87 and LMS signatures. Dark, animated site with a rotating lattice, a quantum-attack switch, flow diagrams, a hashgraph animation and a typed terminal. A project homepage, like a crypto or security product site.">
+  <meta name="description" content="HBAR held in a Hedera smart contract that moves only when an ML-DSA-87 signature and an LMS signature both verify on-chain. Open source, by ColdAI.">
+  <meta property="og:title" content="Quantum‑safe HBAR">
+  <meta property="og:description" content="The most secure post‑quantum wallet infrastructure. ML‑DSA‑87 + LMS, verified on Hedera.">
+  <meta name="theme-color" content="#05080f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 6v14l-11 6-11-6V9z' fill='%230e1830' stroke='%237fdbff' stroke-width='2'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23b8f1ff' font-family='Arial'%3E%E2%84%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .console { position: relative; border-radius: 24px; padding: 24px 24px 18px; background: rgba(10, 16, 32, .62); border: 1px solid var(--line2);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 40px 120px -40px rgba(127, 219, 255, .45); }
+    .console h4 { margin: 0 0 14px; font: 600 12px var(--mono); letter-spacing: .18em; color: var(--muted); text-transform: uppercase; display: flex; justify-content: space-between; }
+    .console h4 b { color: var(--mint); font-weight: 600; }
+    .console .row { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; font: 13.5px var(--mono); color: var(--soft);
+      opacity: 0; animation: row 9s infinite; }
+    .console .row i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; flex: none; }
+    .console .row.in i { background: rgba(127, 219, 255, .15); color: var(--ice); }
+    .console .row.ok i { background: var(--mint); color: #03263a; font-weight: 800; }
+    .console .row.ok { background: rgba(110, 231, 183, .05); }
+    .console .row small { margin-left: auto; color: var(--muted); }
+    @keyframes row { 0% { opacity: 0; transform: translateX(-8px); } 4%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+    .qday { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; }
+    @media (max-width: 760px) { .qday { grid-template-columns: 1fr; } }
+    .acct { border-radius: var(--r); padding: 26px; border: 1px solid var(--line); background: rgba(14, 23, 41, .6); transition: border-color .5s, background .5s; }
+    .acct .bal { font: 700 40px/1 var(--display); margin: 18px 0 6px; transition: color .5s; }
+    .acct .state { font: 600 13px var(--mono); color: var(--muted); transition: color .5s; }
+    .acct .why { color: var(--soft); font-size: 15px; margin-top: 14px; min-height: 48px; }
+    .acct .why span { display: none; }
+    .acct .why .before { display: inline; }
+    .on .acct.weak { border-color: rgba(255, 122, 122, .6); background: rgba(255, 122, 122, .06); animation: shake .45s; }
+    .on .acct.weak .bal { color: var(--rose); }
+    .on .acct.weak .state { color: var(--rose); }
+    .on .acct.strong { border-color: rgba(110, 231, 183, .6); background: rgba(110, 231, 183, .05); }
+    .on .acct.strong .state { color: var(--mint); }
+    .on .acct .why .before { display: none; }
+    .on .acct .why .after { display: inline; }
+    @keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+    .tri { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; position: relative; margin-top: 40px; }
+    @media (max-width: 880px) { .tri { grid-template-columns: 1fr; } }
+    .tri .card { text-align: center; }
+    .tri .card .big { font: 700 18px var(--display); margin-top: 6px; }
+    .hg { height: 360px; border-radius: var(--r); border: 1px solid var(--line); background: rgba(7, 11, 21, .8); position: relative; overflow: hidden; }
+    .hg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .addr { font: 13px var(--mono); }
+  </style>
+</head>
+<body>
+  <div class="progress"></div>
+  <nav class="top">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 6v14l-11 6-11-6V9z" fill="#0e1830" stroke="#7fdbff" stroke-width="2"/><text x="16" y="22" font-size="15" text-anchor="middle" fill="#b8f1ff" font-family="Arial">ℏ</text></svg>
+      Quantum‑safe HBAR
+    </a>
+    <div class="links">
+      <a href="#threat">The threat</a><a href="#how">How it works</a><a href="#secure">Why it is secure</a><a href="#hedera">Hedera</a><a href="#run">Run it</a>
+    </div>
+    <a class="btn small" href="https://github.com/ColdAI-org/quantum-safe-hbar">GitHub ↗</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <canvas class="lattice" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Cold Quantum · open source</span>
+        <h1><span class="shine">Quantum‑safe</span><br>HBAR</h1>
+        <p class="sub">The most secure post‑quantum wallet infrastructure. HBAR that moves only when <b class="grad">ML‑DSA‑87</b> and <b class="grad">LMS</b> both verify on‑chain — built on Hedera, with no change to the network.</p>
+        <div class="ctas">
+          <a class="btn primary" href="https://github.com/ColdAI-org/quantum-safe-hbar">View on GitHub</a>
+          <a class="btn" href="#how">How it works ↓</a>
+        </div>
+        <div class="chips">
+          <span class="chip c1">ML‑DSA‑87 · FIPS 204</span><span class="chip c2">LMS · RFC 8554</span><span class="chip c3">NIST category 5</span><span class="chip c4">Built on Hedera</span>
+        </div>
+      </div>
+      <div class="console" data-reveal="scale" aria-label="A vault operation being verified">
+        <h4>ColdVault · Hedera EVM <b>● live check</b></h4>
+        <div class="row in" style="animation-delay:.2s"><i>→</i>op SEND 2.5 ℏ → 0.0.4821<small>nonce 41</small></div>
+        <div class="row in" style="animation-delay:.9s"><i>→</i>sent by gas key n+1<small>used once</small></div>
+        <div class="row ok" style="animation-delay:1.8s"><i>✓</i>one‑time key index 41<small>LMS tree 0</small></div>
+        <div class="row ok" style="animation-delay:2.6s"><i>✓</i>ML‑DSA‑87 signature<small>FIPS 204</small></div>
+        <div class="row ok" style="animation-delay:3.4s"><i>✓</i>LMS signature<small>SHA‑256</small></div>
+        <div class="row ok" style="animation-delay:4.2s"><i>✓</i>refill next gas key<small>n+2</small></div>
+        <div class="row ok" style="animation-delay:5s"><i>✓</i>2.5 ℏ sent<small>final in seconds</small></div>
+      </div>
+    </div>
+    <div class="scroll-hint">SCROLL</div>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span><b>FIPS 204</b> ML‑DSA‑87</span><span><b>RFC 8554</b> LMS</span><span><b>SP 800‑208</b> stateful hash signatures</span><span><b>Category 5</b> NIST's highest</span><span><b>Hedera</b> EVM · HCS · mirror nodes</span><span><b>SHA‑256</b> precompile</span><span><b>Keccak‑256</b> digests</span><span><b>SSTORE2</b> 47,168‑byte keys</span><span><b>EIP‑155</b> one‑time gas keys</span><span><b>AGPL‑3.0</b> open source</span>
+    <span><b>FIPS 204</b> ML‑DSA‑87</span><span><b>RFC 8554</b> LMS</span><span><b>SP 800‑208</b> stateful hash signatures</span><span><b>Category 5</b> NIST's highest</span><span><b>Hedera</b> EVM · HCS · mirror nodes</span><span><b>SHA‑256</b> precompile</span><span><b>Keccak‑256</b> digests</span><span><b>SSTORE2</b> 47,168‑byte keys</span><span><b>EIP‑155</b> one‑time gas keys</span><span><b>AGPL‑3.0</b> open source</span>
+  </div></div>
+
+  <section id="threat">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>The threat</span>
+      <h2 data-reveal>One public key away<br>from <span class="grad">Q‑Day</span>.</h2>
+      <p class="lead" data-reveal>Every Hedera account, like almost every account on every blockchain, is guarded by a single Ed25519 or ECDSA key. Shor's algorithm turns a public key into its private key, and public keys sit on the ledger for anyone to read. Flip the switch.</p>
+      <div style="margin-top:26px" data-reveal>
+        <span class="switch" role="switch" tabindex="0" aria-checked="false" data-target="#qday" data-auto="1"><span class="knob"></span>A large quantum computer exists</span>
+      </div>
+      <div class="qday" id="qday" data-stagger>
+        <div class="acct weak" data-reveal>
+          <div class="mono muted" style="font-size:13px">ANY HEDERA ACCOUNT · ONE ED25519 / ECDSA KEY</div>
+          <div class="bal" data-bal>12,500 ℏ</div>
+          <div class="state">● key on the ledger</div>
+          <div class="why"><span class="before">Safe today: deriving the private key from the public key takes longer than the universe has existed.</span><span class="after">Shor's algorithm derives the private key from the public key. Whoever has the computer signs for the account.</span></div>
+        </div>
+        <div class="acct strong" data-reveal>
+          <div class="mono muted" style="font-size:13px">QUANTUM‑SAFE VAULT · ML‑DSA‑87 + LMS</div>
+          <div class="bal">12,500 ℏ</div>
+          <div class="state">● two post‑quantum signatures required</div>
+          <div class="why"><span class="before">Every transfer needs a lattice signature and a hash signature, both checked by the contract.</span><span class="after">No known quantum algorithm breaks either at these sizes. The HBAR stays where it is.</span></div>
+        </div>
+      </div>
+      <div class="figure" style="margin-top:60px" data-reveal="scale"><img src="assets/quantum-attack.svg" alt="A quantum computer empties a classical account; the vault's two post-quantum locks hold" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>How it works</span>
+      <h2 data-reveal>Two locks.<br>One vault. <span class="grad">On Hedera.</span></h2>
+      <p class="lead" data-reveal>HBAR lives in ColdVault, a smart contract on Hedera's EVM. It moves money only when the wallet's ML‑DSA‑87 signature and its next LMS one‑time signature both verify on‑chain over a digest that binds everything about the operation.</p>
+      <div class="figure" style="margin:48px 0" data-reveal="scale"><img src="assets/vault-flow.svg" alt="The device signs; a one-time gas key sends; ColdVault checks the one-time key and both signatures, refills the next gas key and sends the HBAR" loading="lazy"></div>
+      <div class="split">
+        <ol class="steps" data-cycle>
+          <li><b>Keys from one seed.</b><p>An ML‑DSA‑87 key, LMS trees of 1,024 one‑time keys, and one‑time gas keys, all from the 24 words.</p></li>
+          <li><b>Register once.</b><p>The ML‑DSA‑87 key is stored expanded for the EVM (47,168 bytes in two SSTORE2 contracts). The wallet ID commits to both keys.</p></li>
+          <li><b>Sign one operation.</b><p><code>keccak256(DOMAIN, chainId, vault, walletId, op, a, b, nextGas, refill, nonce)</code>, with both keys.</p></li>
+          <li><b>The vault checks.</b><p>The one‑time key index, ML‑DSA‑87 (about 3.6M gas), LMS through the SHA‑256 precompile.</p></li>
+          <li><b>It acts, once.</b><p>It funds the next gas key and moves the HBAR. The nonce moves on even if the operation fails.</p></li>
+        </ol>
+        <div data-reveal>
+          <h3>Why two families?</h3>
+          <p class="muted">ML‑DSA rests on module lattices; LMS rests on nothing but SHA‑256. They share no mathematics, so a breakthrough against one leaves the other standing. LMS keys are one‑time keys, which is LMS's weak spot; ML‑DSA covers it, and the vault enforces one use per key on‑chain while the device never re‑signs a lost operation as anything but itself.</p>
+          <div class="stats" style="grid-template-columns:1fr 1fr;margin-top:28px">
+            <div class="stat"><div class="n grad" data-count="4627">0</div><div class="l">bytes per ML‑DSA‑87 signature</div></div>
+            <div class="stat"><div class="n grad" data-count="1024">0</div><div class="l">one‑time LMS keys per tree</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="secure">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Why we call it the most secure</span>
+      <h2 data-reveal>Every claim is<br><span class="grad">checkable in the code.</span></h2>
+      <div class="grid g4" style="margin-top:46px" data-stagger>
+        <div class="card glow-border span2" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>Two post‑quantum signatures, both required</h3><p>Not "post‑quantum ready", not a hybrid where a classical key can still move money. Every transfer needs ML‑DSA‑87 and LMS, checked by the contract itself.</p></div>
+        <div class="card" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Category 5</h3><p>ML‑DSA‑87 is NIST's highest security level. LMS uses full 256‑bit SHA‑256.</p></div>
+        <div class="card" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg></div><h3>Classical keys never hold money</h3><p>Each gas key pays once and can never move HBAR out of the vault.</p></div>
+        <div class="card" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="8"/></svg></div><h3>Bound to one thing</h3><p>The digest binds network, contract, wallet, operation, amounts, next gas key, refill and nonce.</p></div>
+        <div class="card" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4L19 6"/></svg></div><h3>One‑time keys, twice enforced</h3><p>On‑chain (next key only) and on the device (a lost operation is re‑signed only as itself).</p></div>
+        <div class="card" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></div><h3>No owner, no admin</h3><p>Nobody, ColdAI included, can freeze, move or change a wallet. No upgrade path.</p></div>
+        <div class="card" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>24 words restore it</h3><p>Every key derives from one 256‑bit seed, including where the one‑time keys are.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>One‑time gas keys</span>
+      <h2 data-reveal>Gas, paid<br><span class="grad">once per key.</span></h2>
+      <p class="lead" data-reveal>Hedera has no post‑quantum account keys yet, so a classical key still pays the gas. Each one does exactly one job: gas key <i>n + 1</i> sends operation <i>n</i>, the operation names and funds key <i>n + 2</i>, and what is left is swept into the vault. A key's public key reaches the ledger only after its job is done, and no gas key can ever move the money in the vault.</p>
+      <div class="figure" style="margin-top:44px" data-reveal="scale"><img src="assets/gas-keys.svg" alt="The chain of one-time gas keys" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="hedera">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Built on Hedera</span>
+      <h2 data-reveal>Fast, final, fixed‑price.<br><span class="grad">Ready for post‑quantum today.</span></h2>
+      <div class="split" style="margin-top:40px">
+        <div class="hg" data-reveal="scale"><canvas class="hashgraph" aria-label="A hashgraph: nodes gossip events and reach final consensus"></canvas></div>
+        <div data-reveal>
+          <p class="lead" style="margin-top:0">Hedera runs the Ethereum Virtual Machine with gas priced in US dollars and consensus that is final in seconds. That makes on‑chain post‑quantum verification practical: an ML‑DSA‑87 check costs a few cents, and nothing in Hedera itself has to change.</p>
+          <table class="table" style="margin-top:22px">
+            <tr><th>Hedera service</th><th>Here</th></tr>
+            <tr><td>Smart Contract Service</td><td>ColdVault, the ML‑DSA‑87 and LMS verifiers</td></tr>
+            <tr><td>SHA‑256 precompile</td><td>Every LMS hash</td></tr>
+            <tr><td>JSON‑RPC relay</td><td>Sends signed operations</td></tr>
+            <tr><td>Mirror nodes · HashScan</td><td>Balances, receipts and events, in public</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n grad" data-count="0.39" data-decimals="2" data-prefix="$">0</div><div class="l">to send HBAR from the vault</div></div>
+        <div class="stat"><div class="n grad" data-count="0.07" data-decimals="2" data-prefix="$">0</div><div class="l">to register (once)</div></div>
+        <div class="stat"><div class="n grad" data-count="3.6" data-decimals="1" data-suffix="M">0</div><div class="l">gas per ML‑DSA‑87 check</div></div>
+        <div class="stat"><div class="n grad" data-count="47168">0</div><div class="l">bytes of key, on‑chain</div></div>
+      </div>
+      <div class="scrollx" style="margin-top:40px" data-reveal>
+        <table class="table">
+          <tr><th>Live on Hedera testnet</th><th>Address</th></tr>
+          <tr><td>ColdVault v2</td><td><a class="addr" href="https://hashscan.io/testnet/contract/0x9e79f0D6EFd0191572e90e385eE37F96CFCBaF59">0x9e79f0D6EFd0191572e90e385eE37F96CFCBaF59</a></td></tr>
+          <tr><td>ML‑DSA‑87 verifier</td><td><a class="addr" href="https://hashscan.io/testnet/contract/0x039508AC8A714fc95833606ddFc38ACB5b9b9e3F">0x039508AC8A714fc95833606ddFc38ACB5b9b9e3F</a></td></tr>
+          <tr><td>Keccak‑f[1600] helper</td><td><a class="addr" href="https://hashscan.io/testnet/contract/0x398535c82EEbBaDE1539D30EC1Cd793EeA884EF6">0x398535c82EEbBaDE1539D30EC1Cd793EeA884EF6</a></td></tr>
+          <tr><td>Deployer (code over 24 KB)</td><td><a class="addr" href="https://hashscan.io/testnet/contract/0xEb1bFE4455a60869B16cC7a95Aa73bE56d3f48D0">0xEb1bFE4455a60869B16cC7a95Aa73bE56d3f48D0</a></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Verified three ways</span>
+      <h2 data-reveal>Three implementations<br><span class="grad">check each other.</span></h2>
+      <p class="lead" data-reveal>The vault's ML‑DSA‑87 verifier is FIPS 204 written out plainly in Solidity. It is tested against a line‑by‑line Rust model and against Cryspen's libcrux, on valid signatures and on every single‑bit change at the edges of each field.</p>
+      <div class="tri" data-stagger>
+        <div class="card" data-reveal><div class="mono muted" style="font-size:12px">ON‑CHAIN</div><div class="big">ColdMLDSA87.sol</div><p>Compiled, run in a local EVM</p></div>
+        <div class="card glow-border" data-reveal><div class="mono muted" style="font-size:12px">REFERENCE MODEL</div><div class="big">verify_expanded (Rust)</div><p>Does exactly what the contract does</p></div>
+        <div class="card" data-reveal><div class="mono muted" style="font-size:12px">INDEPENDENT</div><div class="big">libcrux ML‑DSA</div><p>Cryspen, large parts formally verified</p></div>
+      </div>
+      <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stat"><div class="n grad" data-count="4">0</div><div class="l">keys</div></div>
+        <div class="stat"><div class="n grad" data-count="3">0</div><div class="l">messages each</div></div>
+        <div class="stat"><div class="n grad" data-count="22">0</div><div class="l">single‑bit changes each, all refused</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="run">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" data-reveal>Run it</span>
+        <h2 data-reveal>The whole vault,<br><span class="grad">in a local EVM.</span></h2>
+        <p class="lead" data-reveal>One command runs the key derivation, LMS, the expanded ML‑DSA‑87 key and its model, the compiled Solidity verifier against libcrux, and the complete vault: registration, deposits, sends, transfers, rotation, replays and forgeries.</p>
+        <p data-reveal><button class="btn small copy" data-copy="git clone https://github.com/ColdAI-org/quantum-safe-hbar && cd quantum-safe-hbar && cargo test --release">Copy</button>
+        <a class="btn small" href="https://github.com/ColdAI-org/quantum-safe-hbar#run-it">Testnet demo →</a>
+        <span class="muted" style="font-size:14px;margin-left:8px">Rust 1.93+ · Git 2.30+, the history is SHA‑256</span></p>
+      </div>
+      <div class="term" style="margin-top:36px" data-reveal="scale">
+        <div class="bar"><i></i><i></i><i></i><span>quantum-safe-hbar</span></div>
+<pre data-type><span class="p">$</span> cargo test --release
+test lms::tests::signs_and_verifies_and_rejects_tampering ... <span class="ok">ok</span>
+test mldsa::tests::use_hint_matches_fips_204_decompose ... <span class="ok">ok</span>
+test mldsa::tests::the_contracts_algorithm_accepts_exactly_the_valid_signatures ... <span class="ok">ok</span>
+test vault::tests::digests_bind_everything ... <span class="ok">ok</span>
+test tests::a_pending_operation_blocks_a_different_one ... <span class="ok">ok</span>
+test tests::keys_derive_from_the_seed ... <span class="ok">ok</span>
+<span class="h">Running tests/mldsa87_evm.rs</span>
+test the_contract_agrees_with_libcrux ... <span class="ok">ok</span>
+<span class="h">Running tests/vault_evm.rs</span>
+test the_vault_moves_money_only_with_both_post_quantum_signatures ... <span class="ok">ok</span>
+<span class="w">test result: ok.</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Honest status</span>
+      <h2 data-reveal>What is post‑quantum,<br><span class="grad">and what is not yet.</span></h2>
+      <div class="scrollx" style="margin-top:36px" data-reveal>
+        <table class="table">
+          <tr><th>Part</th><th>Post‑quantum?</th></tr>
+          <tr><td>HBAR in the vault</td><td><span class="yes">Yes.</span> Moves only with ML‑DSA‑87 + LMS signatures.</td></tr>
+          <tr><td>Transfers between vault wallets</td><td><span class="yes">Yes</span>, end to end.</td></tr>
+          <tr><td>Gas keys</td><td><span class="no">Not yet:</span> secp256k1, like every Hedera key today. Each is used once and keeps only its leftover gas. When Hedera ships post‑quantum account keys, gas moves to those.</td></tr>
+          <tr><td>Status</td><td><span class="no">Testnet prototype.</span> The verifier is our own FIPS 204 implementation and has not had an external audit yet. Mainnet waits for one.</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="card glow-border sister" data-reveal="scale">
+        <div>
+          <span class="eyebrow">The other half</span>
+          <h3 style="margin-top:12px">Quantum‑safe chat: device to device, ML‑KEM‑1024 at every layer.</h3>
+          <p class="muted">The messaging infrastructure of Cold Quantum, open source too.</p>
+        </div>
+        <a class="btn primary" href="https://coldai-org.github.io/quantum-safe-chat/">Explore quantum‑safe chat →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 ColdAI LLC · <a href="https://github.com/ColdAI-org/quantum-safe-hbar/blob/main/LICENSE">AGPL‑3.0</a> · part of <a href="https://coldai.org">Cold Quantum</a></span>
+      <span><a href="https://github.com/ColdAI-org/quantum-safe-hbar">GitHub</a> · <a href="https://github.com/ColdAI-org/quantum-safe-hbar/security/advisories/new">Report a vulnerability</a></span>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

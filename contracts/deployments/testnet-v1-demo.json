@@ -1,0 +1,23 @@
+{
+  "buy_messages": {
+    "gas": 1522773,
+    "messages": 50,
+    "tx": "https://hashscan.io/testnet/transaction/0xa7689c0e46a9251523825084161e070ad2b7501070fdf7fd5ace28b71e313c69"
+  },
+  "deposit": {
+    "gas": 48086,
+    "tx": "https://hashscan.io/testnet/transaction/0x2043f688338a2c6bba5b417031d07b03a7a9418b4fe3906d491613c910aeee1b"
+  },
+  "fee_account": "0x4eCf0E2Da2A3b87C5E4cBF5CA20590e055AC6B2E",
+  "fund_fee_account": "https://hashscan.io/testnet/transaction/0x9063c1d403b5bb0d7c56bdf655d009c0cc782cf114f1eb76a6c908b8e6c2a61e",
+  "register": {
+    "gas": 4932861,
+    "tx": "https://hashscan.io/testnet/transaction/0x05858aa9adca797dc7b2565273147fad30f9e5d1ae39daed8ef9f86b9cb45b11"
+  },
+  "send": {
+    "gas": 1516337,
+    "tx": "https://hashscan.io/testnet/transaction/0x5f57a1c71044ec0b19d6696de7a643e8e70f5718853f65a262c2ef91c8f4b740"
+  },
+  "vault": "https://hashscan.io/testnet/contract/0x9AEF20D16b6Db8D81A4E806671e458445789fC17",
+  "wallet": "95150d7b13374a6b0fb16ade7af6403c6352bb3c32efc82fde046eadc48192a6"
+}

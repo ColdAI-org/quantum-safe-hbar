@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="t d">
+  <title id="t">One-time gas keys</title>
+  <desc id="d">Hedera still needs a classical key to pay gas. Each gas key pays for exactly one operation, which names and funds the next one and sweeps what is left into the vault. A gas key's public key appears on the ledger only after its single job, and no gas key can move the money in the vault.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1629"/><stop offset="1" stop-color="#070b15"/></linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#7fdbff"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#6ee7b7"/></marker>
+    <marker id="ay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#fbbf24"/></marker>
+  </defs>
+  <style>
+    .t { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    .flow { stroke-dasharray: 5 8; animation: flow 1s linear infinite; }
+    .now { animation: now 2.4s ease-in-out infinite; }
+    .tick { animation: tick 6s steps(1) infinite; }
+    @keyframes flow { to { stroke-dashoffset: -26; } }
+    @keyframes now { 50% { stroke-opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="1280" height="400" rx="28" fill="url(#bg)"/>
+  <rect x=".5" y=".5" width="1279" height="399" rx="28" fill="none" stroke="#7fdbff" stroke-opacity=".16"/>
+  <text class="t" x="40" y="58" font-size="24" font-weight="800" fill="#e8eef7">One‑time gas keys</text>
+  <text class="t" x="40" y="86" font-size="16" fill="#8c9bb5">Hedera has no post‑quantum account keys yet, so a classical key pays the gas. Each one pays exactly once.</text>
+
+  <g class="m" font-size="13">
+    <!-- n: spent -->
+    <g transform="translate(40 116)">
+      <rect width="270" height="120" rx="16" fill="#0b1324" stroke="#8c9bb5" stroke-opacity=".35"/>
+      <text x="18" y="30" font-size="16" font-weight="700" fill="#8c9bb5">gas key n</text>
+      <text x="18" y="56" fill="#8c9bb5">spent: public key on the ledger</text>
+      <text x="18" y="78" fill="#8c9bb5">keeps only its leftover gas</text>
+      <text x="18" y="100" fill="#6ee7b7">≈ 0.5 ℏ · never the vault</text>
+    </g>
+    <!-- n+1: sending -->
+    <g transform="translate(350 116)">
+      <rect width="270" height="120" rx="16" fill="#1a1530" stroke="#fbbf24" stroke-width="2" class="now"/>
+      <text x="18" y="30" font-size="16" font-weight="700" fill="#fde68a">gas key n+1 · now</text>
+      <text x="18" y="56" fill="#e8eef7">sends operation n</text>
+      <text x="18" y="78" fill="#e8eef7">pays its gas, once</text>
+      <text x="18" y="100" fill="#8c9bb5">its key is revealed by this</text>
+    </g>
+    <!-- n+2: funded -->
+    <g transform="translate(660 116)">
+      <rect width="270" height="120" rx="16" fill="#0b1324" stroke="#7fdbff" stroke-opacity=".6"/>
+      <text x="18" y="30" font-size="16" font-weight="700" fill="#b8f1ff">gas key n+2</text>
+      <text x="18" y="56" fill="#e8eef7">named in the signed operation</text>
+      <text x="18" y="78" fill="#e8eef7">funded by the vault</text>
+      <text x="18" y="100" fill="#8c9bb5">known only by its address hash</text>
+    </g>
+    <!-- n+3: future -->
+    <g transform="translate(970 116)">
+      <rect width="270" height="120" rx="16" fill="#0b1324" stroke="#7fdbff" stroke-opacity=".2" stroke-dasharray="6 6"/>
+      <text x="18" y="30" font-size="16" font-weight="700" fill="#8c9bb5">gas key n+3 …</text>
+      <text x="18" y="56" fill="#8c9bb5">derived from your seed</text>
+      <text x="18" y="78" fill="#8c9bb5">nothing on the ledger yet</text>
+    </g>
+  </g>
+  <path d="M312 176 H 344" stroke="#7fdbff" stroke-width="2" marker-end="url(#ar)" class="flow"/>
+  <path d="M622 176 H 654" stroke="#7fdbff" stroke-width="2" marker-end="url(#ar)" class="flow"/>
+  <path d="M932 176 H 964" stroke="#7fdbff" stroke-width="2" marker-end="url(#ar)" class="flow" stroke-opacity=".4"/>
+
+  <!-- The vault -->
+  <rect x="40" y="300" width="1200" height="64" rx="16" fill="#6ee7b7" fill-opacity=".07" stroke="#6ee7b7" stroke-opacity=".5"/>
+  <text class="t" x="64" y="338" font-size="17" font-weight="700" fill="#a7f3d0">ColdVault holds the HBAR</text>
+  <text class="m" x="320" y="338" font-size="14" fill="#8c9bb5">moves only with ML‑DSA‑87 + LMS · no gas key can ever move it</text>
+  <path d="M485 238 V 296" stroke="#6ee7b7" stroke-width="2" marker-end="url(#ag)" class="flow"/>
+  <text class="m" x="497" y="272" font-size="13" fill="#a7f3d0">sweeps the rest in</text>
+  <path d="M795 298 V 240" stroke="#fbbf24" stroke-width="2" marker-end="url(#ay)" class="flow"/>
+  <text class="m" x="807" y="272" font-size="13" fill="#fde68a">refill for the next operation</text>
+</svg>

@@ -1,0 +1,32 @@
+[package]
+name = "cq-core"
+description = "Cold Quantum core cryptography: post-quantum identity, recovery keys, hybrid KEM envelopes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+libcrux-ml-dsa.workspace = true
+ml-dsa.workspace = true
+slh-dsa.workspace = true
+libcrux-ml-kem.workspace = true
+hqc-kem.workspace = true
+ed25519-dalek.workspace = true
+x25519-dalek.workspace = true
+chacha20poly1305.workspace = true
+argon2.workspace = true
+hkdf.workspace = true
+hmac.workspace = true
+sha2.workspace = true
+bip39.workspace = true
+getrandom.workspace = true
+zeroize.workspace = true
+subtle.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+hex.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]

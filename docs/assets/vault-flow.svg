@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" width="1280" height="600" role="img" aria-labelledby="t d">
+  <title id="t">How a transfer works</title>
+  <desc id="d">The device signs one operation with its ML-DSA-87 key and its next LMS one-time key. A one-time gas key sends it to the ColdVault contract on Hedera, which checks the one-time key index and both signatures, funds the next gas key and moves the HBAR.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1629"/><stop offset="1" stop-color="#070b15"/></linearGradient>
+    <linearGradient id="ice" x1="0" x2="1"><stop offset="0" stop-color="#7fdbff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <path id="route" d="M410 300 C 560 300, 600 300, 640 300 S 760 300, 860 300"/>
+  </defs>
+  <style>
+    .t { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    .flow { stroke-dasharray: 6 10; animation: flow 1.2s linear infinite; }
+    .coin { animation: coin 10.0s ease-in-out infinite; }
+    .glow { animation: glow 10.0s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -32; } }
+    @keyframes coin { 0%,66% { opacity: 0; transform: translate(0,0); } 68% { opacity: 1; } 82% { opacity: 1; transform: translate(0,96px); } 90%,100% { opacity: 0; transform: translate(0,96px); } }
+    @keyframes glow { 0%,34% { stroke-opacity: .3; } 38%,90% { stroke-opacity: 1; } 100% { stroke-opacity: .3; } }
+        @keyframes s0 { 0%,35.9% { opacity:.28 } 38.0%,92% { opacity:1 } 100% { opacity:.28 } }
+    @keyframes k0 { 0%,35.9% { opacity:0; transform: scale(.4) } 38.0%,92% { opacity:1; transform: none } 100% { opacity:0 } }
+    @keyframes s1 { 0%,42.9% { opacity:.28 } 45.0%,92% { opacity:1 } 100% { opacity:.28 } }
+    @keyframes k1 { 0%,42.9% { opacity:0; transform: scale(.4) } 45.0%,92% { opacity:1; transform: none } 100% { opacity:0 } }
+    @keyframes s2 { 0%,49.9% { opacity:.28 } 52.0%,92% { opacity:1 } 100% { opacity:.28 } }
+    @keyframes k2 { 0%,49.9% { opacity:0; transform: scale(.4) } 52.0%,92% { opacity:1; transform: none } 100% { opacity:0 } }
+    @keyframes s3 { 0%,56.9% { opacity:.28 } 59.0%,92% { opacity:1 } 100% { opacity:.28 } }
+    @keyframes k3 { 0%,56.9% { opacity:0; transform: scale(.4) } 59.0%,92% { opacity:1; transform: none } 100% { opacity:0 } }
+    @keyframes s4 { 0%,63.9% { opacity:.28 } 66.0%,92% { opacity:1 } 100% { opacity:.28 } }
+    @keyframes k4 { 0%,63.9% { opacity:0; transform: scale(.4) } 66.0%,92% { opacity:1; transform: none } 100% { opacity:0 } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="1280" height="600" rx="28" fill="url(#bg)"/>
+  <rect x=".5" y=".5" width="1279" height="599" rx="28" fill="none" stroke="#7fdbff" stroke-opacity=".16"/>
+  <text class="t" x="40" y="62" font-size="26" font-weight="800" fill="#e8eef7">How a transfer works</text>
+  <text class="t" x="40" y="92" font-size="17" fill="#8c9bb5">One signed operation, two post‑quantum signatures, checked by the vault contract on Hedera.</text>
+
+  <!-- Device -->
+  <rect x="40" y="128" width="370" height="420" rx="20" fill="#0b1324" stroke="#7fdbff" stroke-opacity=".3"/>
+  <text class="t" x="64" y="166" font-size="19" font-weight="700" fill="#e8eef7">Your device</text>
+  <g class="m" font-size="14">
+    <rect x="64" y="186" width="322" height="58" rx="12" fill="#7fdbff" fill-opacity=".08" stroke="#7fdbff" stroke-opacity=".35"/>
+    <text x="84" y="210" fill="#b8f1ff" font-weight="700">24‑word recovery key</text>
+    <text x="84" y="231" fill="#8c9bb5">one 256‑bit seed for everything</text>
+    <path d="M110 244 v30 M225 244 v104 M340 244 v178" stroke="#7fdbff" stroke-opacity=".35" fill="none"/>
+    <rect x="64" y="274" width="322" height="58" rx="12" fill="#0e1830" stroke="#7fdbff" stroke-opacity=".5"/>
+    <text x="84" y="298" fill="#e8eef7" font-weight="700">ML‑DSA‑87 key</text>
+    <text x="84" y="319" fill="#8c9bb5">lattice · 4,627‑byte signature</text>
+    <rect x="64" y="348" width="322" height="58" rx="12" fill="#0e1830" stroke="#a78bfa" stroke-opacity=".6"/>
+    <text x="84" y="372" fill="#e8eef7" font-weight="700">LMS tree</text>
+    <text x="84" y="393" fill="#8c9bb5">1,024 one‑time keys per tree</text>
+    <rect x="64" y="422" width="322" height="58" rx="12" fill="#0e1830" stroke="#fbbf24" stroke-opacity=".5"/>
+    <text x="84" y="446" fill="#e8eef7" font-weight="700">Gas key n+1</text>
+    <text x="84" y="467" fill="#8c9bb5">secp256k1 · pays gas, once</text>
+    <text x="64" y="520" fill="#6ee7b7" font-size="13">✓ the same 24 words restore the wallet</text>
+  </g>
+
+  <!-- Route and packet -->
+  <path d="M410 300 H 876" stroke="#7fdbff" stroke-opacity=".7" stroke-width="2" class="flow" fill="none"/>
+  <g>
+    <animateMotion dur="10.0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.33;1" calcMode="linear"><mpath href="#route"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.04;0.32;0.36;1" dur="10.0s" repeatCount="indefinite"/>
+    <g transform="translate(-105 -98)">
+      <rect width="210" height="196" rx="14" fill="#0e1830" stroke="url(#ice)" stroke-width="2"/>
+      <text class="m" x="16" y="28" font-size="13" font-weight="700" fill="#b8f1ff">SIGNED OPERATION</text>
+      <g class="m" font-size="12" fill="#8c9bb5">
+        <text x="16" y="54">op</text><text x="84" y="54" fill="#e8eef7">SEND</text>
+        <text x="16" y="72">amount</text><text x="84" y="72" fill="#e8eef7">2.5 ℏ</text>
+        <text x="16" y="90">next gas</text><text x="84" y="90" fill="#e8eef7">key n+2</text>
+        <text x="16" y="108">nonce</text><text x="84" y="108" fill="#e8eef7">41</text>
+      </g>
+      <rect x="16" y="122" width="178" height="26" rx="8" fill="#7fdbff" fill-opacity=".14"/>
+      <text class="m" x="26" y="140" font-size="12" font-weight="700" fill="#b8f1ff">✎ ML‑DSA‑87 signature</text>
+      <rect x="16" y="154" width="178" height="26" rx="8" fill="#a78bfa" fill-opacity=".16"/>
+      <text class="m" x="26" y="172" font-size="12" font-weight="700" fill="#ddd6fe">✎ LMS signature</text>
+    </g>
+  </g>
+  <text class="m" x="642" y="500" text-anchor="middle" font-size="13" fill="#8c9bb5">sent by gas key n+1 · a copied operation</text>
+  <text class="m" x="642" y="520" text-anchor="middle" font-size="13" fill="#8c9bb5">only does exactly what was signed</text>
+
+  <!-- Hedera -->
+  <rect class="glow" x="876" y="128" width="364" height="420" rx="20" fill="#0b1324" stroke="#6ee7b7" stroke-width="2"/>
+  <text class="t" x="896" y="160" font-size="19" font-weight="700" fill="#e8eef7">ColdVault <tspan fill="#8c9bb5" font-weight="500" font-size="15">· Hedera EVM</tspan></text>
+  
+    <g style="animation: s0 10.0s linear infinite">
+      <rect x="896" y="182" width="324" height="56" rx="12" fill="#7fdbff" fill-opacity=".07" stroke="#7fdbff" stroke-opacity=".45"/>
+      <text class="t" x="920" y="206" font-size="17" font-weight="700" fill="#e8eef7">One-time key</text>
+      <text class="m" x="920" y="226" font-size="13" fill="#8c9bb5">index = nonce − tree start</text>
+    </g>
+    <g transform="translate(1192 210)"><g style="animation: k0 10.0s linear infinite; transform-box: fill-box; transform-origin: center">
+      <circle r="13" fill="#7fdbff"/><path d="M-6 0 l4 4 l8 -9" fill="none" stroke="#06101f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g></g>
+    <g style="animation: s1 10.0s linear infinite">
+      <rect x="896" y="248" width="324" height="56" rx="12" fill="#7fdbff" fill-opacity=".07" stroke="#7fdbff" stroke-opacity=".45"/>
+      <text class="t" x="920" y="272" font-size="17" font-weight="700" fill="#e8eef7">ML-DSA-87 check</text>
+      <text class="m" x="920" y="292" font-size="13" fill="#8c9bb5">FIPS 204 · ~3.6M gas</text>
+    </g>
+    <g transform="translate(1192 276)"><g style="animation: k1 10.0s linear infinite; transform-box: fill-box; transform-origin: center">
+      <circle r="13" fill="#7fdbff"/><path d="M-6 0 l4 4 l8 -9" fill="none" stroke="#06101f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g></g>
+    <g style="animation: s2 10.0s linear infinite">
+      <rect x="896" y="314" width="324" height="56" rx="12" fill="#a78bfa" fill-opacity=".07" stroke="#a78bfa" stroke-opacity=".45"/>
+      <text class="t" x="920" y="338" font-size="17" font-weight="700" fill="#e8eef7">LMS check</text>
+      <text class="m" x="920" y="358" font-size="13" fill="#8c9bb5">RFC 8554 · SHA-256 precompile</text>
+    </g>
+    <g transform="translate(1192 342)"><g style="animation: k2 10.0s linear infinite; transform-box: fill-box; transform-origin: center">
+      <circle r="13" fill="#a78bfa"/><path d="M-6 0 l4 4 l8 -9" fill="none" stroke="#06101f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g></g>
+    <g style="animation: s3 10.0s linear infinite">
+      <rect x="896" y="380" width="324" height="56" rx="12" fill="#fbbf24" fill-opacity=".07" stroke="#fbbf24" stroke-opacity=".45"/>
+      <text class="t" x="920" y="404" font-size="17" font-weight="700" fill="#e8eef7">Refill next gas key</text>
+      <text class="m" x="920" y="424" font-size="13" fill="#8c9bb5">funds key n+2 from the wallet</text>
+    </g>
+    <g transform="translate(1192 408)"><g style="animation: k3 10.0s linear infinite; transform-box: fill-box; transform-origin: center">
+      <circle r="13" fill="#fbbf24"/><path d="M-6 0 l4 4 l8 -9" fill="none" stroke="#06101f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g></g>
+    <g style="animation: s4 10.0s linear infinite">
+      <rect x="896" y="446" width="324" height="56" rx="12" fill="#6ee7b7" fill-opacity=".07" stroke="#6ee7b7" stroke-opacity=".45"/>
+      <text class="t" x="920" y="470" font-size="17" font-weight="700" fill="#e8eef7">Send 2.5 ℏ</text>
+      <text class="m" x="920" y="490" font-size="13" fill="#8c9bb5">nonce moves on; signature spent</text>
+    </g>
+    <g transform="translate(1192 474)"><g style="animation: k4 10.0s linear infinite; transform-box: fill-box; transform-origin: center">
+      <circle r="13" fill="#6ee7b7"/><path d="M-6 0 l4 4 l8 -9" fill="none" stroke="#06101f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g></g>
+
+  <!-- The digest -->
+  <rect x="40" y="560" width="1200" height="1" fill="#7fdbff" fill-opacity=".0"/>
+  <text class="m" x="640" y="584" text-anchor="middle" font-size="13" fill="#8c9bb5">signed digest = keccak256(DOMAIN, chainId, vault, walletId, op, a, b, nextGas, refill, nonce)</text>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Quantum-safe HBAR</title>
+  <desc id="d">HBAR held in a Hedera smart contract that moves only when an ML-DSA-87 signature and an LMS signature both verify on-chain.</desc>
+  <defs>
+    <radialGradient id="bg" cx="70%" cy="30%" r="90%">
+      <stop offset="0" stop-color="#13213d"/>
+      <stop offset=".55" stop-color="#0a1020"/>
+      <stop offset="1" stop-color="#05080f"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" x2="1">
+      <stop offset="0" stop-color="#b8f1ff"/>
+      <stop offset=".5" stop-color="#7fdbff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fdbff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <pattern id="lattice" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <path d="M0 0H40M0 0V40M0 0L40 40" stroke="#7fdbff" stroke-opacity=".07" fill="none"/>
+      <circle cx="0" cy="0" r="1.6" fill="#7fdbff" fill-opacity=".45"/>
+    </pattern>
+    <radialGradient id="sweep" cx="0" cy="50%" r="34%">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      <animate attributeName="cx" values="-0.2;1.2" dur="9s" repeatCount="indefinite"/>
+    </radialGradient>
+    <mask id="reveal"><rect width="1280" height="440" fill="url(#sweep)"/></mask>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#7fdbff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#7fdbff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame"><rect width="1280" height="440" rx="28"/></clipPath>
+  </defs>
+  <style>
+    .t { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    .spin { transform-origin: 1000px 220px; animation: spin 26s linear infinite; }
+    .spin2 { transform-origin: 1000px 220px; animation: spin 18s linear infinite reverse; }
+    .pulse { transform-origin: 1000px 220px; animation: pulse 3.2s ease-in-out infinite; }
+    .q { animation: strike 6s cubic-bezier(.5,0,.6,1) infinite; }
+    .flash { transform-origin: 1000px 220px; animation: flash 6s ease-out infinite; opacity: 0; }
+    .chip { animation: rise .9s ease-out both; }
+    .c2 { animation-delay: .15s; } .c3 { animation-delay: .3s; } .c4 { animation-delay: .45s; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.06); opacity: 1; } }
+    @keyframes strike {
+      0% { transform: translate(-330px,-150px); opacity: 0; }
+      8% { opacity: 1; }
+      46% { transform: translate(-112px,-52px); opacity: 1; }
+      50% { transform: translate(-112px,-52px); opacity: 0; }
+      100% { transform: translate(-112px,-52px); opacity: 0; }
+    }
+    @keyframes flash { 0%,45% { opacity: 0; transform: scale(.85); } 50% { opacity: 1; transform: scale(1); } 70%,100% { opacity: 0; transform: scale(1.25); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="440" fill="url(#bg)"/>
+    <rect width="1280" height="440" fill="url(#lattice)" opacity=".55"/>
+    <rect width="1280" height="440" fill="url(#lattice)" mask="url(#reveal)"/>
+
+    <!-- Title -->
+    <text class="t" x="72" y="120" fill="#8c9bb5" font-size="20" letter-spacing="5" font-weight="600">COLD QUANTUM · OPEN SOURCE</text>
+    <text class="t" x="68" y="196" fill="url(#title)" font-size="76" font-weight="800" letter-spacing="-1.5">Quantum‑safe HBAR</text>
+    <text class="t" x="72" y="244" fill="#dce7f5" font-size="27" font-weight="500">The most secure post‑quantum wallet infrastructure.</text>
+    <text class="t" x="72" y="280" fill="#8c9bb5" font-size="22">HBAR moves only when <tspan fill="#b8f1ff">ML‑DSA‑87</tspan> and <tspan fill="#c4b5fd">LMS</tspan> both verify — on Hedera.</text>
+
+    <g class="m" font-size="16" font-weight="600">
+      <g class="chip"><rect x="72" y="318" width="214" height="40" rx="20" fill="#7fdbff" fill-opacity=".1" stroke="#7fdbff" stroke-opacity=".45"/><text x="179" y="344" text-anchor="middle" fill="#b8f1ff">ML‑DSA‑87 · FIPS 204</text></g>
+      <g class="chip c2"><rect x="298" y="318" width="186" height="40" rx="20" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".5"/><text x="391" y="344" text-anchor="middle" fill="#ddd6fe">LMS · RFC 8554</text></g>
+      <g class="chip c3"><rect x="496" y="318" width="190" height="40" rx="20" fill="#6ee7b7" fill-opacity=".1" stroke="#6ee7b7" stroke-opacity=".45"/><text x="591" y="344" text-anchor="middle" fill="#a7f3d0">NIST category 5</text></g>
+      <g class="chip c4"><rect x="698" y="318" width="184" height="40" rx="20" fill="#fbbf24" fill-opacity=".1" stroke="#fbbf24" stroke-opacity=".45"/><text x="790" y="344" text-anchor="middle" fill="#fde68a">Built on Hedera</text></g>
+    </g>
+
+    <!-- The vault -->
+    <circle cx="1000" cy="220" r="190" fill="url(#glow)" class="pulse"/>
+    <g class="spin" fill="none" stroke="url(#ring)" stroke-width="2">
+      <circle cx="1000" cy="220" r="150" stroke-dasharray="4 10" stroke-opacity=".8"/>
+      <text class="m" font-size="13" fill="#7fdbff" stroke="none" letter-spacing="4"><textPath href="#arc1">LATTICE · ML‑DSA‑87 · MODULE‑LWE · FIPS 204 ·</textPath></text>
+    </g>
+    <g class="spin2" fill="none" stroke="#a78bfa" stroke-width="1.5">
+      <circle cx="1000" cy="220" r="122" stroke-dasharray="1 7" stroke-opacity=".9"/>
+      <text class="m" font-size="12" fill="#c4b5fd" stroke="none" letter-spacing="4"><textPath href="#arc2">HASH · LMS · SHA‑256 · RFC 8554 · ONE‑TIME KEYS ·</textPath></text>
+    </g>
+    <path id="arc1" d="M1000 54 a166 166 0 1 1 -0.1 0" fill="none"/>
+    <path id="arc2" d="M1000 82 a138 138 0 1 1 -0.1 0" fill="none"/>
+    <g class="pulse">
+      <path d="M1000 128 l78 44 v92 l-78 44 l-78 -44 v-92z" fill="#0e1830" stroke="url(#ring)" stroke-width="3"/>
+      <path d="M1000 150 l58 33 v74 l-58 33 l-58 -33 v-74z" fill="none" stroke="#7fdbff" stroke-opacity=".35"/>
+      <text class="t" x="1000" y="246" text-anchor="middle" font-size="78" font-weight="700" fill="url(#title)">ℏ</text>
+    </g>
+
+    <!-- A quantum attack, deflected -->
+    <g class="q">
+      <circle cx="1000" cy="220" r="9" fill="#ff7a7a"/>
+      <circle cx="1000" cy="220" r="18" fill="none" stroke="#ff7a7a" stroke-opacity=".5"/>
+    </g>
+    <g class="flash">
+      <circle cx="888" cy="168" r="26" fill="none" stroke="#6ee7b7" stroke-width="3"/>
+      <text class="m" x="842" y="128" font-size="14" font-weight="700" fill="#6ee7b7">Shor: rejected</text>
+    </g>
+  </g>
+  <rect x=".5" y=".5" width="1279" height="439" rx="28" fill="none" stroke="#7fdbff" stroke-opacity=".18"/>
+</svg>

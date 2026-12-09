@@ -1,0 +1,24 @@
+{
+  "buy_gas_key_leftover_tinybar": 79209780,
+  "buy_messages": {
+    "gas": 4584385,
+    "messages": 50,
+    "tx": "https://hashscan.io/testnet/transaction/0xf5eca2a3622e4e53a16c2eb874adceb0dcf1424691742d58b346f623344f1726"
+  },
+  "key_halves": [
+    "https://hashscan.io/testnet/contract/0x0d323CdA0c9A0c011Ce1181ce07409B4649A3B0A",
+    "https://hashscan.io/testnet/contract/0xe97244646dd06254a225411C2b0FDEE7E00b264A"
+  ],
+  "register": {
+    "gas": 768206,
+    "tx": "https://hashscan.io/testnet/transaction/0x013d8add8352ae61b411a67f3e4b244064009487d60753bbd42fc33af221aaa6"
+  },
+  "register_gas_key_leftover_tinybar": 52498568,
+  "send": {
+    "gas": 4558510,
+    "tx": "https://hashscan.io/testnet/transaction/0x796aee8667f78a7174964749fdff3e269e144e20bc199c98d5643434b1d8acb4"
+  },
+  "send_gas_key_leftover_tinybar": 83660280,
+  "vault": "https://hashscan.io/testnet/contract/0x9e79f0D6EFd0191572e90e385eE37F96CFCBaF59",
+  "wallet": "5635a83b55463127481c66240422ec551ea38d640f5b6d5b34aa21853a0ea95a"
+}
