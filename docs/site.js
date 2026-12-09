@@ -54,7 +54,12 @@
       requestAnimationFrame(tick);
     }
   }, { threshold: 0.6 });
-  $$("[data-count]").forEach((el) => counted.observe(el));
+  // The page carries the final numbers, for readers without JavaScript and for
+  // search engines; with motion allowed, they start at zero and count up.
+  $$("[data-count]").forEach((el) => {
+    if (!reduce) el.textContent = (el.dataset.prefix || "") + fmt(0, +(el.dataset.decimals || 0)) + (el.dataset.suffix || "");
+    counted.observe(el);
+  });
 
   // Terminals type themselves out when they come into view.
   const typed = new IntersectionObserver((entries) => {
