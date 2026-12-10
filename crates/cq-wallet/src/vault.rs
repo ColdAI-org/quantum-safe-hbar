@@ -100,10 +100,12 @@ pub fn selector(signature: &str) -> [u8; 4] {
     keccak256(signature.as_bytes())[..4].try_into().expect("4 bytes")
 }
 
-/// A function argument: a static word or dynamic `bytes`.
+/// A function argument: a static word, dynamic `bytes`, or a dynamic array
+/// of static words (`address[]`, `bytes32[]`, `uint256[]`).
 pub enum Arg<'a> {
     Word([u8; 32]),
     Bytes(&'a [u8]),
+    Words(&'a [[u8; 32]]),
 }
 
 /// `abi.encode(args...)`.
@@ -119,6 +121,13 @@ pub fn encode(args: &[Arg]) -> Vec<u8> {
                 tail.extend_from_slice(&uint(b.len() as u128));
                 tail.extend_from_slice(b);
                 tail.resize(tail.len().div_ceil(32) * 32, 0);
+            }
+            Arg::Words(ws) => {
+                head.extend_from_slice(&uint((head_len + tail.len()) as u128));
+                tail.extend_from_slice(&uint(ws.len() as u128));
+                for w in ws.iter() {
+                    tail.extend_from_slice(w);
+                }
             }
         }
     }

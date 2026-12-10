@@ -4,8 +4,11 @@
     python3 build.py [path/to/solc]
 
 Writes out/<Contract>.json with the ABI, creation bytecode and runtime
-bytecode. Settings match the vendored ZKNOX code's own build (via-IR,
-1,000,000 optimizer runs), with the Cancun EVM that Hedera supports.
+bytecode. The audited set (vault v2, the ML-DSA-87 verifier, the deployer)
+keeps the vendored ZKNOX code's own settings (via-IR, 1,000,000 optimizer
+runs); the newer contracts use 2,000 runs, which keeps the guarded vault well
+under the 24,576-byte contract limit. Both use the Cancun EVM that Hedera
+supports.
 """
 
 import json
@@ -16,11 +19,21 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOLC = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("SOLC", "solc")
 
-# Contracts to build: source file -> contract names wanted from it.
-TARGETS = {
-    "src/ColdMLDSA87.sol": ["ColdMLDSA87"],
-    "src/ColdVault.sol": ["ColdVault"],
-    "src/Deployer.sol": ["Deployer"],
+# Contracts to build, by optimizer runs: source file -> contract names.
+GROUPS = {
+    1_000_000: {
+        "src/ColdMLDSA87.sol": ["ColdMLDSA87"],
+        "src/ColdVault.sol": ["ColdVault"],
+        "src/Deployer.sol": ["Deployer"],
+    },
+    2_000: {
+        "src/ColdGuardedVault.sol": ["ColdGuardedVault"],
+        "src/ColdSafeHaven.sol": ["ColdSafeHaven"],
+        "test/TestToken.sol": ["TestToken"],
+        "test/TestHederaAccount.sol": ["TestHederaAccount"],
+        "test/TestHts.sol": ["TestHts"],
+        "test/TestHas.sol": ["TestHas"],
+    },
 }
 
 REMAPPINGS = [
@@ -30,13 +43,18 @@ REMAPPINGS = [
 
 
 def main() -> None:
-    sources = {path: {"urls": [path]} for path in TARGETS if os.path.exists(os.path.join(HERE, path))}
+    for runs, targets in GROUPS.items():
+        build(runs, targets)
+
+
+def build(runs: int, targets: dict) -> None:
+    sources = {path: {"urls": [path]} for path in targets if os.path.exists(os.path.join(HERE, path))}
     request = {
         "language": "Solidity",
         "sources": sources,
         "settings": {
             "remappings": REMAPPINGS,
-            "optimizer": {"enabled": True, "runs": 1_000_000},
+            "optimizer": {"enabled": True, "runs": runs},
             "viaIR": True,
             "evmVersion": "cancun",
             "outputSelection": {"*": {"*": ["abi", "evm.bytecode.object", "evm.deployedBytecode.object"]}},
@@ -58,7 +76,7 @@ def main() -> None:
     if errors:
         sys.exit(1)
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    for path, names in TARGETS.items():
+    for path, names in targets.items():
         for name in names:
             if path not in out.get("contracts", {}):
                 continue

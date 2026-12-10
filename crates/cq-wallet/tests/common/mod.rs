@@ -6,7 +6,9 @@ use std::path::PathBuf;
 
 use cq_wallet::evm::Address;
 use cq_wallet::vault::{self, Arg, Log};
+use revm::bytecode::Bytecode;
 use revm::context::TxEnv;
+use revm::context_interface::ContextTr;
 use revm::context_interface::result::ExecutionResult;
 use revm::database::{CacheDB, EmptyDB};
 use revm::handler::{MainnetContext, MainnetEvm};
@@ -115,6 +117,36 @@ impl Chain {
             ExecutionResult::Revert { output, .. } => Outcome { ok: false, output: output.to_vec(), logs: vec![], gas, created },
             ExecutionResult::Halt { reason, .. } => panic!("halted: {reason:?}"),
         }
+    }
+
+    /// Set the block timestamp (Unix seconds) for the transactions that follow.
+    pub fn set_time(&mut self, t: u64) {
+        self.evm.ctx.modify_block(|b| b.timestamp = U256::from(t));
+    }
+
+    /// Put `runtime` at `at` as it is, as Hedera's system contracts sit at
+    /// fixed addresses (0x167 for the token service).
+    pub fn set_code(&mut self, at: &Address, runtime: &[u8]) {
+        let info = AccountInfo::from_bytecode(Bytecode::new_raw(Bytes::copy_from_slice(runtime)));
+        self.evm.ctx.db_mut().insert_account_info(a(at), info);
+    }
+
+    /// Set an account's balance, as only its key could: for tests where a
+    /// key is broken and the account emptied.
+    pub fn set_balance(&mut self, who: &Address, tinybar: u128) {
+        let db = self.evm.ctx.db_mut();
+        let mut info = db.load_account(a(who)).expect("account").info.clone();
+        info.balance = U256::from(tinybar);
+        // Inserting marks the account as existing, even if it was not yet.
+        db.insert_account_info(a(who), info);
+    }
+
+    /// The runtime code of a compiled contract (`deployedBytecode`).
+    pub fn runtime_code(name: &str) -> Vec<u8> {
+        let path = contracts().join(format!("out/{name}.json"));
+        let json: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(&path).expect("run contracts/build.py")).unwrap();
+        hex::decode(json["deployedBytecode"].as_str().unwrap().trim_start_matches("0x")).unwrap()
     }
 
     pub fn deploy(&mut self, caller: Address, code: Vec<u8>) -> Address {
