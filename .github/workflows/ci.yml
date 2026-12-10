@@ -14,6 +14,8 @@ jobs:
         with:
           components: clippy
       - uses: Swatinem/rust-cache@v2
+      # The DeRec SDK (cq-recovery) compiles its protobufs with protoc.
+      - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
       # The Solidity verifier against libcrux and the whole vault, in a local EVM.
       - run: cargo test --release --locked
       - run: cargo clippy --release --all-targets --locked -- -D warnings

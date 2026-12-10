@@ -74,6 +74,15 @@ Every claim below is checkable in this repository.
 
 The full design, with the costs and the testnet runs, is in [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
 
+## Theft, loss and Q-Day
+
+Post‑quantum signatures stop a quantum computer from moving what is in the vault. Four more parts deal with what signatures alone cannot:
+
+* **Stolen words: the guarded vault.** [`ColdGuardedVault.sol`](contracts/src/ColdGuardedVault.sol) makes every withdrawal of HBAR or tokens wait out a delay that a guardian, with ML‑DSA‑87 and LMS keys of its own, can cancel. Owner and guardian together act at once, and a key rotation voids everything a thief queued. An escape lane outlasts a guardian who cancels everything. Built and tested in a local EVM, not deployed: [docs/GUARDED-VAULT.md](docs/GUARDED-VAULT.md).
+* **Q-Day on Hedera: Cold Safe Haven.** [`ColdSafeHaven.sol`](contracts/src/ColdSafeHaven.sol) sweeps enrolled Hedera accounts into their guarded vaults when a canary dies (an account nobody holds the key of, so only a broken key can empty it) or a quorum of attesters raises the alarm. Enrolling is one tap: allowances and `enroll`, and nothing moves until the alarm. Built and tested in a local EVM with stand‑ins for Hedera's token service, not deployed: [docs/SAFE-HAVEN.md](docs/SAFE-HAVEN.md).
+* **Lost words: DeRec recovery.** [`cq-recovery`](crates/cq-recovery) protects the recovery key with helpers through the DeRec Alliance's own SDK. Helpers hold Shamir shares over ML‑KEM‑1024 channels, and a share goes out only after the owner reads a channel fingerprint out to the helper on a call. The words bring back the vault, swept or not: [docs/DEREC-RECOVERY.md](docs/DEREC-RECOVERY.md).
+* **Everyone else: a HIP draft.** Accounts that named a post‑quantum successor pass to it the moment the emergency is declared; Ed25519 accounts without one move to post‑quantum keys by proving they know the seed their key was hashed from (commit, wait, reveal, earliest commitment wins). [`cq-qday`](crates/cq-qday) models it, attacks included: [docs/HIP-QDAY-KEY-ROTATION.md](docs/HIP-QDAY-KEY-ROTATION.md).
+
 ## Built on Hedera
 
 Hedera runs the Ethereum Virtual Machine with **fixed, US‑dollar‑denominated gas prices** and **fast, final consensus**, which is what makes on‑chain post‑quantum verification practical: an ML‑DSA‑87 check costs about 3.6 million gas, a few cents.
@@ -108,7 +117,7 @@ The demo run (registration, a purchase, a send, and refused replays and forgerie
 
 ## Run it
 
-You need Rust 1.93 or newer, and Git 2.30 or newer: this repository names its history with SHA‑256, not Git's default SHA‑1.
+You need Rust 1.93 or newer, `protoc` (the Protocol Buffers compiler, which the DeRec SDK needs), and Git 2.30 or newer: this repository names its history with SHA‑256, not Git's default SHA‑1.
 
 ```sh
 git clone https://github.com/ColdAI-org/quantum-safe-hbar
@@ -116,7 +125,7 @@ cd quantum-safe-hbar
 cargo test --release
 ```
 
-That runs the key derivation, the LMS signer and verifier, the expanded ML‑DSA‑87 key and its Rust model, then the **compiled Solidity verifier in a local EVM against libcrux** (4 keys × 3 messages × 22 single‑bit changes each) and **the whole vault flow in a local EVM**: registration, deposits, sends, transfers, rotation, replays and forgeries.
+That runs the key derivation, the LMS signer and verifier, the expanded ML‑DSA‑87 key and its Rust model, then the **compiled Solidity verifier in a local EVM against libcrux** (4 keys × 3 messages × 22 single‑bit changes each) and **the whole vault flow in a local EVM**: registration, deposits, sends, transfers, rotation, replays and forgeries. It also runs the guarded vault against a thief and a hostile guardian, Safe Haven's alarm and sweep against a thief who broke a key, a DeRec recovery from two of three helpers, and the Q-Day model against its attacks.
 
 Rebuild the contracts with solc 0.8.30 (via‑IR, optimizer, Cancun):
 
@@ -138,9 +147,12 @@ cargo run -p cq-wallet --release --example testnet -- demo   deployer.json
 ```
 contracts/
   src/ColdVault.sol      the vault: balances, nonces, one-time keys, gas-key refills; no owner
+  src/ColdGuardedVault.sol  the vault with a delay, a guardian, a fast lane and an escape lane
+  src/ColdSafeHaven.sol  the Q-Day sweep of enrolled accounts into their vaults
   src/ColdMLDSA87.sol    FIPS 204 ML-DSA-87 verifier for keys expanded into two SSTORE2 halves
   src/LMS.sol            RFC 8554 LMS verifier (SHA-256 precompile)
   src/Deployer.sol       deploys contracts over Hedera's 24 KB creation limit
+  test/                  stand-ins for the local tests: an ERC-20, a Hedera account, the token service
   vendor/                ZKNOX SHAKE helpers, Fireblocks Keccak-f[1600], SSTORE2 (MIT, with commits)
   out/                   compiled ABI and bytecode
   deployments/           Hedera testnet addresses and demo transactions
@@ -148,7 +160,10 @@ crates/
   cq-wallet              keys, LMS, the expanded ML-DSA-87 key and its reference verifier,
                          the vault's calls and events, EIP-155 transactions, JSON-RPC
   cq-core                the 256-bit seed and 24-word recovery phrase, hybrid signatures, KDFs
-docs/                    how it works, audit scope, the website and its illustrations
+  cq-recovery            the recovery key protected with DeRec helpers
+  cq-qday                reference model of the Q-Day HIP draft: successors, seed proofs, allowances
+docs/                    how it works, the guarded vault, Safe Haven, DeRec recovery, the HIP draft,
+                         audit scope, the website and its illustrations
 ```
 
 ## Security

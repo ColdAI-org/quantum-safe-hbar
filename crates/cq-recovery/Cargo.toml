@@ -1,0 +1,18 @@
+[package]
+name = "cq-recovery"
+description = "Cold Quantum's recovery key protected with DeRec: helpers hold Shamir shares, and a recovery share is released only after a spoken fingerprint check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+cq-core.workspace = true
+# The DeRec Alliance's reference SDK (Apache-2.0), pinned: it is a pre-release.
+derec-library = "=1.0.0-alpha.4"
+derec-proto = "=1.0.0-alpha.4"
+thiserror.workspace = true
+
+[dev-dependencies]
+cq-wallet.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }

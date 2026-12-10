@@ -12,7 +12,15 @@ Nothing here has had an external audit yet. The vault holds real money on mainne
 | Vendored | | ZKNOX's SHAKE256 helpers (`vendor/zknox/ZKNOX_shake_fast.sol`) and the Fireblocks Keccak-f[1600] helper bytecode, bound by code hash. |
 | `crates/cq-wallet` | ~1,900 lines of Rust | Key derivation; the expanded-key format (23-bit packing, ExpandA, NTT(t1·2¹³)); the rule that a signed but unconfirmed operation can only be re-signed as itself; one-time gas keys (index nonce + 1); refill amounts. |
 
-Hedera specifics to confirm: value transfers from a contract to a new EVM address (the next gas key) and the gas they cost; that `block.timestamp` is consensus time; the JSON-RPC relay's up-front gas check.
+Proposed additions, if they ship before the audit (one engagement is cheaper than two):
+
+| Code | Size | What to check |
+|---|---|---|
+| `contracts/src/ColdGuardedVault.sol` | ~910 lines | The same signature checks as `ColdVault.sol`, plus: tickets and their epoch (a key rotation must void every pending request), the escape lane the guardian cannot cancel, each signer's own digest in the fast lane, the delay bounds, LMS identifiers fixed by wallet, role, generation and tree, that nothing reverts after a signer's signatures check out, that a request is stored before anything is paid and the lock on every entry point, that guardian signatures can never pay out of the wallet, the daily gas allowance for owner-only refills, the one-time keys kept for the fast lane and for the guardian's rotation, the last key that only rotates, `abandon`, the release window, the gas reserve and one-word return data on every call out, token custody, and the refusal of HTS tokens with custom fees. Design: [GUARDED-VAULT.md](GUARDED-VAULT.md). |
+| `contracts/src/ColdSafeHaven.sol` | ~370 lines | That a sweep can only move an enrolled account's assets into the vault wallet it named; that enrollment freezes at the alarm and the alarm never resets; the canary derivation (a secp256k1 point with no known private key) and its commitments; the attesters' quorum; that one asset's failure undoes only its own step; the HBAR allowance cap; that stray HBAR is refused. Design: [SAFE-HAVEN.md](SAFE-HAVEN.md). |
+| `crates/cq-recovery` | ~700 lines of Rust | The use of the DeRec SDK, and the rule that a helper links a recovery channel only after a spoken fingerprint match. Design: [DEREC-RECOVERY.md](DEREC-RECOVERY.md). |
+
+Hedera specifics to confirm: value transfers from a contract to a new EVM address (the next gas key) and the gas they cost; that `block.timestamp` is consensus time; the JSON-RPC relay's up-front gas check; for Safe Haven and the guarded vault, a contract spending an HBAR allowance through `cryptoTransfer`, HIP-906 `hbarAllowance`, token allowances through the ERC-20 facade, token associations, `getTokenCustomFees`, and the child-record limit per transaction.
 
 Tests that already exist: `cargo test --release` runs the Solidity verifier against libcrux on 4 keys × 3 messages × 22 single-bit changes each, and the whole vault flow in revm (registration, purchases, sends, transfers, failures, replays, rotation, payment addresses).
 

@@ -22,6 +22,8 @@
 //! Quantum recovery key restores the wallet too.
 
 pub mod evm;
+pub mod guarded;
+pub mod haven;
 pub mod lms;
 pub mod mldsa;
 pub mod rpc;
